@@ -19,6 +19,7 @@ it('formats archive retention with each locale’s day forms', () => {
         ['pt', ['1 dia ', '2 dias', '5 dias', '30 dias']],
         ['ru', ['1 день', '2 дня', '5 дней', '30 дней']],
         ['uk', ['1 день', '2 дні', '5 днів', '30 днів']],
+        ['ar', ['يوم واحد', 'يومين', '5 أيام', '30 يومًا']],
     ] as const;
     for (const [locale, expected] of cases) {
         const bundle = new FluentBundle(locale, { useIsolating: false });
