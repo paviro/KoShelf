@@ -167,6 +167,37 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn library_status_check_accepts_dnf() {
+        let pool = open_library_pool_in_memory()
+            .await
+            .expect("in-memory pool should open");
+
+        run_library_migrations(&pool)
+            .await
+            .expect("migrations should succeed");
+
+        sqlx::query(
+            "INSERT INTO library_items (
+                id, file_path, format, content_type, title, status,
+                cover_url, search_base_path, created_at, updated_at
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+        )
+        .bind("book-dnf")
+        .bind("/books/book-dnf.epub")
+        .bind("epub")
+        .bind("book")
+        .bind("Book DNF")
+        .bind("dnf")
+        .bind("/assets/covers/book-dnf.webp")
+        .bind("/books")
+        .bind("2026-01-01T00:00:00Z")
+        .bind("2026-01-01T00:00:00Z")
+        .execute(&pool)
+        .await
+        .expect("dnf status should satisfy the library check");
+    }
+
+    #[tokio::test]
     async fn version_missing_resets_and_reapplies_schema() {
         let pool = open_library_pool_in_memory()
             .await

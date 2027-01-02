@@ -27,6 +27,7 @@ const FILTER_LABEL_KEYS: Record<LibraryFilterValue, string> = {
     reading: 'filter.reading',
     completed: 'filter.completed',
     abandoned: 'status.on-hold',
+    dnf: 'status.abandoned',
     unread: 'filter.unread',
 };
 
@@ -35,6 +36,7 @@ const FILTER_ARIA_KEYS: Record<LibraryFilterValue, string> = {
     reading: 'filter.reading-aria',
     completed: 'filter.completed-aria',
     abandoned: 'filter.on-hold-aria',
+    dnf: 'filter.abandoned-aria',
     unread: 'filter.unread-aria',
 };
 

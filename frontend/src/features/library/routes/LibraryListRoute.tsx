@@ -43,6 +43,7 @@ type LibraryListRouteProps = {
 const SECTION_TITLE_KEYS: Record<LibrarySectionKey, string> = {
     reading: 'status.reading',
     abandoned: 'status.on-hold',
+    dnf: 'status.abandoned',
     completed: 'status.completed',
     unread: 'status.unread',
 };
@@ -268,6 +269,10 @@ export function LibraryListRoute({ collection }: LibraryListRouteProps) {
                     handleFilterChange('abandoned');
                     break;
                 case '5':
+                    event.preventDefault();
+                    handleFilterChange('dnf');
+                    break;
+                case '6':
                     if (!hasUnreadItems) {
                         break;
                     }

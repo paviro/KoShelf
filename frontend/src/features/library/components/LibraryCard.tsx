@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useLocation } from 'react-router';
-import { FaHighlighter, FaPause, FaStar } from 'react-icons/fa';
+import { FaBan, FaHighlighter, FaPause, FaStar } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi';
 import { HiOutlineBookOpen } from 'react-icons/hi2';
 
@@ -33,6 +33,7 @@ const NOTES_COLOR_CLASSES: Record<LibrarySectionKey, string> = {
         'bg-linear-to-br from-blue-500 to-blue-600 border border-blue-400/30',
     abandoned:
         'bg-linear-to-br from-purple-500 to-purple-600 border border-purple-400/30',
+    dnf: 'bg-linear-to-br from-slate-500 to-slate-600 border border-slate-400/30',
     completed:
         'bg-linear-to-br from-emerald-500 to-emerald-600 border border-emerald-400/30',
     unread: 'bg-linear-to-br from-orange-500 to-orange-600 border border-orange-400/30',
@@ -125,7 +126,8 @@ export function LibraryCard({
                     </div>
 
                     {(sectionKey === 'reading' ||
-                        sectionKey === 'abandoned') && (
+                        sectionKey === 'abandoned' ||
+                        sectionKey === 'dnf') && (
                         <div
                             className="book-progress-bar progress-reading"
                             style={{ width: `${progressPercentage}%` }}
@@ -162,6 +164,14 @@ export function LibraryCard({
                                 />
                                 <span className="font-medium">
                                     {translation.get('status.on-hold')}
+                                </span>
+                            </div>
+                        )}
+                        {sectionKey === 'dnf' && (
+                            <div className="bg-linear-to-br from-slate-500 to-slate-600 text-white text-xs px-3 py-1 rounded-full shadow-lg backdrop-blur-xs border border-slate-400/30 flex items-center space-x-1 whitespace-nowrap">
+                                <FaBan className="w-3 h-3" aria-hidden="true" />
+                                <span className="font-medium">
+                                    {translation.get('status.abandoned')}
                                 </span>
                             </div>
                         )}

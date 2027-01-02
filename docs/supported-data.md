@@ -82,7 +82,7 @@ Note: Windows builds extract comic metadata and covers from CBZ only; CBR can st
 
 ## From KoReader Metadata
 
-- Reading status (reading/complete/abandoned)
+- Reading status (reading/complete/abandoned/dnf). `abandoned` is On Hold. `dnf` is Abandoned.
 - Highlights and annotations with chapter information, including page-numbered PDF annotations
 - PDF highlight geometry is preserved during edits; it is not rendered or exposed through the API
 - Notes attached to highlights

@@ -333,11 +333,14 @@ pub(crate) async fn update_item(
     }
 
     if let Patch::Value(ref status) = body.status
-        && !matches!(status.as_str(), "reading" | "complete" | "abandoned")
+        && !matches!(
+            status.as_str(),
+            "reading" | "complete" | "abandoned" | "dnf"
+        )
     {
         return Err(ApiResponseError::bad_request_with_message(
             ApiErrorCode::InvalidQuery,
-            "status must be one of: reading, complete, abandoned",
+            "status must be one of: reading, complete, abandoned, dnf",
         ));
     }
 

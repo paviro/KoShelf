@@ -27,6 +27,10 @@ const SECTION_STYLES: Record<
         accentClass: 'from-purple-400 to-purple-600',
         badgeClass: 'from-purple-500 to-purple-600',
     },
+    dnf: {
+        accentClass: 'from-slate-400 to-slate-600',
+        badgeClass: 'from-slate-500 to-slate-600',
+    },
     completed: {
         accentClass: 'from-green-400 to-green-600',
         badgeClass: 'from-green-500 to-green-600',
@@ -40,6 +44,7 @@ const SECTION_STYLES: Record<
 const DEFAULT_VISIBILITY: Record<LibrarySectionKey, boolean> = {
     reading: true,
     abandoned: false,
+    dnf: false,
     completed: true,
     unread: true,
 };

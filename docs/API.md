@@ -173,7 +173,7 @@ Returns all library items with optional filtering and sorting.
 | `title` | string | Item title |
 | `authors` | string[] | List of authors |
 | `series` | object? | Series info with `name` (string) and optional `index` (string) |
-| `status` | string | One of: `reading`, `complete`, `abandoned`, `unknown` |
+| `status` | string | One of: `reading`, `complete`, `abandoned`, `dnf`, `unknown`. `abandoned` is On Hold. `dnf` is Abandoned. |
 | `progress_percentage` | number? | Reading progress 0–100 |
 | `rating` | number? | User rating (typically 0–5) |
 | `annotation_count` | number | Number of annotations |
@@ -350,7 +350,7 @@ All fields use three-state patch semantics: omit the field to leave it unchanged
 |-------|------|-------------|
 | `review_note` | string? | User review / summary note. `null` clears it |
 | `rating` | number? | Rating 0–5. `0` or `null` clears the rating |
-| `status` | string? | One of: `reading`, `complete`, `abandoned` |
+| `status` | string? | One of: `reading`, `complete`, `abandoned`, `dnf` |
 
 **Response:** 204 No Content
 
