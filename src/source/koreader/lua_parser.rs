@@ -239,6 +239,7 @@ impl LuaParser {
                     "reading" => BookStatus::Reading,
                     "complete" => BookStatus::Complete,
                     "abandoned" => BookStatus::Abandoned,
+                    "dnf" => BookStatus::Dnf,
                     _ => BookStatus::Unknown,
                 })
                 .unwrap_or(BookStatus::Unknown);

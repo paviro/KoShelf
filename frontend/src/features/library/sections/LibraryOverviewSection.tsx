@@ -132,6 +132,7 @@ export function LibraryOverviewSection({
     const languageDisplay = formatLanguageDisplayName(item.language);
     const showProgressStatus = item.status === 'reading';
     const showAbandonedStatus = item.status === 'abandoned';
+    const showDnfStatus = item.status === 'dnf';
     const showCompletedStatus = item.status === 'complete';
     const isBook = item.content_type === 'book';
     const seriesDisplay = formatSeriesDisplay(item.series);
@@ -237,6 +238,17 @@ export function LibraryOverviewSection({
                                     iconContainerClass="bg-red-500/20 dark:bg-linear-to-br dark:from-red-500 dark:to-red-600"
                                     icon={LuBan}
                                     iconClass="text-red-600 dark:text-white"
+                                    title={translation.get('status.on-hold')}
+                                />
+                            )}
+
+                            {showDnfStatus && (
+                                <StatusCard
+                                    bgClass="bg-slate-50"
+                                    borderClass="border-slate-200"
+                                    iconContainerClass="bg-slate-500/20 dark:bg-linear-to-br dark:from-slate-500 dark:to-slate-600"
+                                    icon={LuBan}
+                                    iconClass="text-slate-600 dark:text-white"
                                     title={translation.get('status.abandoned')}
                                 />
                             )}

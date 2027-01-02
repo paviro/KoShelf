@@ -658,6 +658,35 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn sidecar_dnf_status_is_abandoned_and_is_reread_when_cached_as_unknown() {
+        use crate::pipeline::ingest::sync_library;
+        use crate::server::api::responses::library::LibraryStatus;
+        const ID: &str = "0123456789abcdef0123456789abcdef";
+        let (_dir, config, repo, media, _book, sidecar) = persistent_fixture().await;
+        let stopped = format!(
+            "return {{partial_md5_checksum='{ID}', summary={{status='dnf'}}, percent_finished=0.4}}"
+        );
+        std::fs::write(&sidecar, &stopped).unwrap();
+        sync_library(&config, &repo, &media).await.unwrap();
+        assert_eq!(
+            repo.get_item(ID).await.unwrap().unwrap().status,
+            LibraryStatus::Dnf
+        );
+
+        sqlx::query("UPDATE library_items SET status = 'unknown' WHERE id = ?")
+            .bind(ID)
+            .execute(repo.pool())
+            .await
+            .unwrap();
+        sync_library(&config, &repo, &media).await.unwrap();
+        assert_eq!(
+            repo.get_item(ID).await.unwrap().unwrap().status,
+            LibraryStatus::Dnf
+        );
+        assert_eq!(std::fs::read_to_string(&sidecar).unwrap(), stopped);
+    }
+
+    #[tokio::test]
     async fn disabling_archives_hides_saved_books_and_reenabling_restores_them() {
         use crate::pipeline::ingest::sync_library;
         const ID: &str = "0123456789abcdef0123456789abcdef";

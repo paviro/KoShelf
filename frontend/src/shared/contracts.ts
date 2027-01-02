@@ -205,7 +205,8 @@ export interface ReadingCompletionsData {
 export type LibraryAvailability = 'available' | 'metadata' | 'archived';
 
 export type LibraryContentType = 'book' | 'comic';
-export type LibraryStatus = 'reading' | 'complete' | 'abandoned' | 'unknown';
+export type LibraryStatus =
+    'reading' | 'complete' | 'abandoned' | 'dnf' | 'unknown';
 
 export interface LibrarySeries {
     name: string;

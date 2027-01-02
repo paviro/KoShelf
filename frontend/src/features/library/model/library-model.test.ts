@@ -43,6 +43,14 @@ describe('archive availability filtering', () => {
         expect(itemMatchesAvailability(item, 'available')).toBe(true);
         expect(itemMatchesAvailability(item, 'archived')).toBe(false);
     });
+    it('puts a did-not-finish book on its own shelf instead of unread', () => {
+        const buckets = bucketLibraryItems([
+            { ...base, id: 'stopped', status: 'dnf' },
+            { ...base, id: 'fresh', status: 'unknown' },
+        ]);
+        expect(buckets.dnf.map((item) => item.id)).toEqual(['stopped']);
+        expect(buckets.unread.map((item) => item.id)).toEqual(['fresh']);
+    });
     it('combines archive selection with search and reading status', () => {
         const buckets = bucketLibraryItems(items);
         const reading = sectionMatchesFilter('reading', 'reading')

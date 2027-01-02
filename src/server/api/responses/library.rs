@@ -22,6 +22,7 @@ pub enum LibraryStatus {
     Reading,
     Complete,
     Abandoned,
+    Dnf,
     Unknown,
 }
 

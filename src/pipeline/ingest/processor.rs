@@ -7,12 +7,15 @@ use crate::app::config::SiteConfig;
 use crate::pipeline::ingest::batch::IngestStats;
 use crate::pipeline::ingest::metadata::MetadataIndices;
 use crate::pipeline::media::{self, MediaDirs};
+use crate::server::api::responses::library::LibraryStatus;
 use crate::shelf::library::upsert_captured_item;
 use crate::shelf::models::{
-    Availability, BookInfo, DocumentState, KoReaderMetadata, LibraryItem, LibraryItemFormat,
+    Availability, BookInfo, BookStatus, DocumentState, KoReaderMetadata, LibraryItem,
+    LibraryItemFormat,
 };
 use crate::source::custom;
 use crate::source::kobo::KoboFileHints;
+use crate::source::koreader::LuaParser;
 use crate::source::koreader::merge::{normalize_partial_md5, resolve_canonical_partial_md5};
 use crate::source::koreader::{calculate_partial_md5, custom_metadata};
 use crate::source::metadata::CapturedMetadata;
@@ -20,6 +23,28 @@ use crate::source::parsers::{ComicParser, EpubParser, Fb2Parser, MobiParser};
 use crate::source::scanner::CollectedItem;
 use crate::source::sidecars;
 use crate::store::sqlite::repo::LibraryRepository;
+
+/// An unchanged sidecar can stay cached as unknown after KoShelf learns a new
+/// status such as `dnf`. Re-read that sidecar when the cached status is still
+/// unknown and the file now names a recognized status.
+fn cached_unknown_matches_sidecar(
+    status: LibraryStatus,
+    captured: Option<&CapturedMetadata>,
+) -> bool {
+    if status != LibraryStatus::Unknown {
+        return true;
+    }
+    let Some(captured) = captured else {
+        return true;
+    };
+    match LuaParser::new().parse_bytes(&captured.path, &captured.bytes) {
+        Ok(metadata) => metadata
+            .summary
+            .as_ref()
+            .is_none_or(|summary| summary.status == BookStatus::Unknown),
+        Err(_) => false,
+    }
+}
 
 /// Each worker owns its document parsers and shares the batch's metadata index.
 /// Metadata is parsed from stable captures in separate sandboxed Lua runtimes.
@@ -276,7 +301,9 @@ async fn process_single_item_attempt(
             .ok()
             .flatten()
             .is_some_and(|i| {
-                !i.is_archived() && (i.availability == Availability::Available) != sidecar_only
+                !i.is_archived()
+                    && (i.availability == Availability::Available) != sidecar_only
+                    && cached_unknown_matches_sidecar(i.status, captured.as_ref())
             })
         && previous_custom.as_ref().is_some_and(custom_unchanged)
         && (repo.bundles.is_none() || durable_current)
